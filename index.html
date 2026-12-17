@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. M. Aflatun Kawsar</title>
+<meta name="description" content="M. M. Aflatun Kawsar: operations research, optimization and machine learning for healthcare, supply chains and logistics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--card:light-dark(#f6f7f9,#1a1d21);--ink:light-dark(#1c1d1f,#e8e9eb);--mute:light-dark(#5b6068,#a3a8b0);--line:light-dark(#e3e5e8,#2a2e33);--acc:light-dark(#1a56c4,#7fa8f5);--accbg:light-dark(#e8effc,#1c2a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,44px)}
+h2{font-size:24px;margin:0 0 18px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:800px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav .scroll a{flex:none;color:var(--mute);font-size:15px;font-weight:500;padding:14px 10px;border-bottom:2px solid transparent;text-decoration:none}
+nav .scroll a:hover{color:var(--ink)}
+nav .scroll a.on{color:var(--ink);border-bottom-color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+.icon{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.icon:hover{background:var(--card);color:var(--ink)}
+main{max-width:800px;margin:0 auto;padding:48px 20px 72px}
+section{padding-top:52px}
+header{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;align-items:center}
+.photo{width:160px;height:160px;border-radius:50%;object-fit:cover;background:var(--line);transition:transform .3s}
+.photo:hover{transform:scale(1.03)}
+.role{color:var(--mute);margin:10px 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:var(--acc);background:var(--accbg);text-decoration:none;transform:translateY(-1px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.pri:hover{background:var(--acc);filter:brightness(1.1)}
+.btn svg{width:16px;height:16px}
+p{margin:0 0 12px}
+.lead{font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:500;color:var(--mute);transition:all .2s}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pubs{display:grid;gap:14px}
+.pub{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .2s,box-shadow .2s,transform .2s}
+.pub:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 6px 20px -12px color-mix(in srgb,var(--ink) 40%,transparent);transform:translateY(-2px)}
+.pub[hidden]{display:none}
+.pub .t{font-weight:600;font-size:17px;line-height:1.35;margin-bottom:6px}
+.pub .a{font-size:15px;color:var(--mute)}
+.pub .a b{color:var(--ink);font-weight:600}
+.pub .v{font-size:15px;font-style:italic;color:var(--mute);margin-top:2px}
+.yr{float:right;margin-left:12px;font-size:13px;font-weight:600;color:var(--acc);background:var(--accbg);padding:2px 10px;border-radius:999px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.acts .btn{min-height:34px;padding:4px 12px;font-size:14px}
+.acts button.btn[aria-expanded=true]{background:var(--accbg);border-color:var(--acc)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.panel.open{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.panel .box{margin-top:12px;padding:14px 16px;background:var(--card);border-radius:8px;font-size:15px}
+pre{margin:0;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.copyrow{display:flex;justify-content:flex-end;margin-top:8px}
+.proj{display:grid;gap:6px;padding:20px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.proj .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;font-size:14px}
+.proj .flow span{padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.proj .flow i{color:var(--mute);font-style:normal}
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ti{position:relative;margin-bottom:26px}
+.ti::before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.ti.now::before{background:var(--acc)}
+.ti .d{font-size:14px;font-weight:600;color:var(--acc)}
+.ti .h{font-weight:600}
+.ti .w{color:var(--mute);font-size:15px}
+.ti p{font-size:15px;margin:6px 0 0}
+.contact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;pointer-events:none;transition:all .25s;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){header{grid-template-columns:1fr;justify-items:start;gap:20px}.photo{width:120px;height:120px}main{padding-top:32px}.yr{float:none;display:inline-block;margin:0 0 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <div class="in">
+    <div class="scroll">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+    <button class="icon" id="theme" aria-label="Switch light or dark theme" title="Switch theme">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+<header id="about">
+  <img class="photo" src="photo.jpg" alt="Photo of M. M. Aflatun Kawsar" width="160" height="160">
+  <div>
+    <h1>M. M. Aflatun Kawsar</h1>
+    <p class="role">MS student in Engineering (Industrial Engineering) and Graduate Instructional Assistant, Texas State University</p>
+    <div class="links">
+      <a class="btn pri" href="cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>CV</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=zPE866AAAAAJ&amp;hl=en">Google Scholar</a>
+      <a class="btn" href="https://github.com/aflatunkawsar">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mmaflatunkawsar/">LinkedIn</a>
+      <button class="btn" data-copy="mmaflatunkawsar@gmail.com">Copy email</button>
+    </div>
+  </div>
+</header>
+
+<section id="research" class="reveal">
+  <h2>Research</h2>
+  <p class="lead">I build optimization and machine learning models for systems that serve people: hospitals, supply chains and logistics networks.</p>
+  <p>My work so far has used supervised learning to predict emergency room waiting times and structural modeling to study how the construction industry can adopt circular economy practices. Going forward, I want to combine optimization, stochastic modeling and learning to make logistics and service operations more efficient and more resilient.</p>
+  <div class="tags"><span class="tag">Operations research and optimization</span><span class="tag">Machine learning</span><span class="tag">Supply chain and logistics</span><span class="tag">Stochastic modeling and simulation</span></div>
+
+  <div class="proj" style="margin-top:26px">
+    <div class="pub-k" style="font-size:13px;font-weight:600;color:var(--acc)">Featured project</div>
+    <div style="font-weight:600;font-size:17px">Emergency room waiting time prediction</div>
+    <div class="flow" aria-label="Pipeline"><span>ER visit data</span><i>→</i><span>Random Forest · XGBoost · LightGBM</span><i>→</i><span>Tuned LightGBM</span><i>→</i><span>Wait time forecast</span></div>
+    <p style="font-size:15px;margin:0">An end-to-end machine learning pipeline that predicts hospital ER wait times to support healthcare operations planning. The best model was tuned with randomized search.</p>
+    <div class="acts"><a class="btn" href="https://github.com/aflatunkawsar/ER-Wait-Time-Prediction">View code</a><a class="btn" href="https://doi.org/10.46254/wc02.20250130">Read paper</a></div>
+  </div>
+</section>
+
+<section id="publications" class="reveal">
+  <h2>Publications</h2>
+  <div class="chips" role="group" aria-label="Filter publications by topic" id="chips"></div>
+  <div class="pubs" id="pubs"></div>
+</section>
+
+<section id="teaching" class="reveal">
+  <h2>Teaching</h2>
+  <div class="tl">
+    <div class="ti now"><div class="d">Aug 2026 – present</div><div class="h">Graduate Instructional Assistant</div><div class="w">Ingram School of Engineering, Texas State University, San Marcos, TX</div>
+      <p>Engineering Economic Analysis (ENGR 3315) and Probabilistic Operations Research (IE 4370), Fall 2026.</p></div>
+    <div class="ti"><div class="d">Dec 2023 – Jul 2026</div><div class="h">Lecturer</div><div class="w">Department of Industrial and Production Engineering, European University of Bangladesh, Dhaka</div>
+      <p>Taught undergraduate theory and lab courses in operations research, statistics, production and operations management, and manufacturing, from course planning through assessment. Co-supervised undergraduate theses and helped introduce outcome-based education across the curriculum.</p></div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <h2>Education</h2>
+  <div class="tl">
+    <div class="ti now"><div class="d">2026 – present</div><div class="h">MS in Engineering, Industrial Engineering concentration</div><div class="w">Texas State University, San Marcos, TX</div></div>
+    <div class="ti"><div class="d">2019 – 2023</div><div class="h">B.Sc. in Industrial and Production Engineering</div><div class="w">Military Institute of Science and Technology (MIST), Dhaka</div>
+      <p>CGPA 3.50/4.00, 10th of 51 (final-year GPA 3.76). Dean's List, 2020. Thesis on circular economy in construction, supervised by Dr. Syed Mithun Ali.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <p>I'm happy to hear about research opportunities and collaborations in operations research and analytics.</p>
+  <div class="contact">
+    <a class="btn pri" href="mailto:mmaflatunkawsar@gmail.com">mmaflatunkawsar@gmail.com</a>
+    <button class="btn" data-copy="mmaflatunkawsar@gmail.com">Copy</button>
+  </div>
+</section>
+
+<footer><span>© 2026 M. M. Aflatun Kawsar</span><span>Last updated December 2026</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const pubs=[
+ {topic:'Sustainability',year:2026,title:'Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh',
+  authors:'<b>Kawsar, M. M. A.</b>, Shamim, K. F., Islam, S., Taqi, H. M. M., Sarker, S., & Ali, S. M.',
+  venue:'Journal of Intelligent Sustainability and Decision Analytics, 58–100',
+  doi:'10.56578/jisda010104',
+  summary:'Uses a multi-criteria decision-making approach, Total Interpretive Structural Modeling (TISM), to identify the enablers of circular economy adoption in Bangladesh\'s construction industry and how they influence one another. Based on my undergraduate thesis.',
+  bib:`@article{kawsar2026tism,
+  title   = {Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh},
+  author  = {Kawsar, M. M. A. and Shamim, K. F. and Islam, S. and Taqi, H. M. M. and Sarker, S. and Ali, S. M.},
+  journal = {Journal of Intelligent Sustainability and Decision Analytics},
+  pages   = {58--100},
+  year    = {2026},
+  doi     = {10.56578/jisda010104}
+}`},
+ {topic:'Healthcare analytics',year:2025,title:'Predictive Modeling of Patient Waiting Times in the Emergency Room Using Supervised Learning',
+  authors:'<b>Kawsar, M. M. A.</b>, Hasan, M. S., & Ghoshal, T.',
+  venue:'Proceedings of the 2nd IEOM World Congress on Industrial Engineering and Operations Management, Windsor, Canada',
+  doi:'10.46254/wc02.20250130',code:'https://github.com/aflatunkawsar/ER-Wait-Time-Prediction',
+  summary:'Compares Random Forest, XGBoost and LightGBM regression models for predicting emergency room waiting times, and tunes the best-performing LightGBM model to support healthcare operations planning.',
+  bib:`@inproceedings{kawsar2025er,
+  title     = {Predictive Modeling of Patient Waiting Times in the Emergency Room Using Supervised Learning},
+  author    = {Kawsar, M. M. A. and Hasan, M. S. and Ghoshal, T.},
+  booktitle = {Proceedings of the 2nd IEOM World Congress on Industrial Engineering and Operations Management},
+  address   = {Windsor, Canada},
+  year      = {2025},
+  doi       = {10.46254/wc02.20250130}
+}`},
+ {topic:'Engineering design',year:2022,title:'Design, Fabrication, and Performance Analysis of an Eco-friendly Gutter Cleaner',
+  authors:'Uddin, A. S. M. N., Azrin, F. A., <b>Kawsar, M. M. A.</b>, Tonny, F. A., Zehad, M. M. R., Kaushik, M. A. K., Xames, D., & Rashid, A. B.',
+  venue:'Proceedings of the International Conference on Mechanical, Manufacturing and Process Engineering (ICMMPE 2022), DUET, Bangladesh',
+  bib:`@inproceedings{uddin2022gutter,
+  title     = {Design, Fabrication, and Performance Analysis of an Eco-friendly Gutter Cleaner},
+  author    = {Uddin, A. S. M. N. and Azrin, F. A. and Kawsar, M. M. A. and Tonny, F. A. and Zehad, M. M. R. and Kaushik, M. A. K. and Xames, D. and Rashid, A. B.},
+  booktitle = {Proceedings of the International Conference on Mechanical, Manufacturing and Process Engineering (ICMMPE 2022)},
+  address   = {Dhaka University of Engineering \\& Technology, Bangladesh},
+  year      = {2022}
+}`}];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('pubs');
+box.innerHTML=pubs.map((p,i)=>`<article class="pub" data-topic="${p.topic}">
+  <span class="yr">${p.year}</span>
+  <div class="t">${esc(p.title)}</div>
+  <div class="a">${p.authors.replace(/&(?!amp;)/g,'&amp;')}</div>
+  <div class="v">${esc(p.venue)}</div>
+  <div class="acts">
+    ${p.summary?`<button class="btn" aria-expanded="false" aria-controls="s${i}">Summary</button>`:''}
+    <button class="btn" aria-expanded="false" aria-controls="b${i}">BibTeX</button>
+    ${p.doi?`<a class="btn" href="https://doi.org/${p.doi}">DOI</a>`:''}
+    ${p.code?`<a class="btn" href="${p.code}">Code</a>`:''}
+  </div>
+  ${p.summary?`<div class="panel" id="s${i}"><div><div class="box">${esc(p.summary)}</div></div></div>`:''}
+  <div class="panel" id="b${i}"><div><div class="box"><pre>${esc(p.bib)}</pre><div class="copyrow"><button class="btn" data-bib="${i}">Copy BibTeX</button></div></div></div></div>
+</article>`).join('');
+
+const topics=['All',...new Set(pubs.map(p=>p.topic))];
+const chips=document.getElementById('chips');
+chips.innerHTML=topics.map((t,i)=>`<button class="chip" aria-pressed="${i===0}" data-t="${t}">${t}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  box.querySelectorAll('.pub').forEach(p=>p.hidden=!(b.dataset.t==='All'||p.dataset.topic===b.dataset.t));});
+
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)};
+const copy=async(text,msg)=>{try{await navigator.clipboard.writeText(text);say(msg)}catch(e){say('Copy not available here')}};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.copy)copy(t.dataset.copy,'Email copied');
+  else if(t.dataset.bib)copy(pubs[t.dataset.bib].bib,'BibTeX copied');
+  else if(t.hasAttribute('aria-controls')){const open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',open);document.getElementById(t.getAttribute('aria-controls')).classList.toggle('open',open)}
+});
+
+const root=document.documentElement;
+document.getElementById('theme').addEventListener('click',()=>{
+  const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const next=cur==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}});
+
+const links=[...document.querySelectorAll('nav .scroll a')];
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+['about','research','publications','teaching','education','contact'].forEach(id=>spy.observe(document.getElementById(id)));
+
+const rev=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rev.unobserve(en.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+}
+</script>
+</body>
+</html>
