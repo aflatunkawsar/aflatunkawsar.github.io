@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M. M. Aflatun Kawsar</title>
 <meta name="description" content="M. M. Aflatun Kawsar: optimization and machine learning for hospitals, supply chains and logistics.">
+<link rel="canonical" href="https://aflatunkawsar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M. M. Aflatun Kawsar">
+<meta property="og:description" content="Optimization and machine learning for hospitals, supply chains and logistics.">
+<meta property="og:url" content="https://aflatunkawsar.github.io/">
+<meta property="og:image" content="https://aflatunkawsar.github.io/portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -37,7 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero p{font-size:18px;color:var(--mute);max-width:36em;margin:0 0 14px}
 .hero p strong{color:var(--ink);font-weight:600}
 .pic{position:relative;justify-self:center;width:min(100%,360px)}
-.pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:24px;position:relative;z-index:1}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:24px;position:relative;z-index:1}
 .pic::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:24px;background:var(--accbg)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;transition:border-color .2s,background .2s,transform .2s}
@@ -80,12 +86,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:860px){.hero .wrap,.teach{grid-template-columns:1fr;gap:36px}.pic{width:min(78%,320px);justify-self:start;order:-1}.themes{grid-template-columns:1fr}.hero{padding-top:40px}}
 @media(max-width:600px){.paper{grid-template-columns:1fr;gap:6px}.paper .acts{justify-content:flex-start}nav .scroll{display:none}section{padding:56px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.news{padding:44px 0;border-top:1px solid var(--line)}
+.news h2{font-size:24px}
+.news ul{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:9px 0}
+.news li b{font-weight:600;color:var(--acc)}
+.mores{display:flex;flex-wrap:wrap;gap:6px 20px}
+.paper .tk{margin:6px 0 0;font-size:16px}
+.subj{list-style:none;margin:10px 0 0;padding:0}
+.subj li{padding:12px 0;border-top:1px solid var(--line);font-size:18px}
+.story p{max-width:42em;font-size:18px;margin:0 0 14px}
+@media(max-width:600px){.news{padding:36px 0}.news li{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap">
   <a class="name" href="#top">M. M. Aflatun Kawsar</a>
-  <div class="scroll"><a href="#research">Research</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></div>
+  <div class="scroll"><a href="#research">Research</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <a class="btn" href="cv.pdf" style="min-height:38px;padding:6px 14px">CV</a>
   <button class="icon" id="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></nav>
@@ -94,8 +111,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div>
     <p class="hi">Hi, I'm Aflatun.</p>
     <h1>I use optimization and data to make systems that serve people <em>work better</em>.</h1>
-    <p>Hospitals, supply chains and logistics networks run on decisions made under uncertainty: how long patients will wait, where materials should flow, how much stock to hold. I build models that help make those decisions well.</p>
-    <p>I'm an <strong>MS student in Industrial Engineering at Texas State University</strong>, where I also teach as a Graduate Instructional Assistant. Before that, I spent two and a half years as a lecturer in Dhaka.</p>
+    <p>I'm an <strong>MS student in Industrial Engineering at Texas State University</strong>, where I'm also a Graduate Instructional Assistant. I work with operations research and machine learning, mostly on problems in healthcare, supply chains and sustainability.</p>
+    <p>Before Texas, I taught operations research and statistics for two and a half years as a <strong>university lecturer in Dhaka</strong>.</p>
     <div class="links">
       <a class="btn pri" href="#research">See my research</a>
       <a class="btn" href="https://scholar.google.com/citations?user=zPE866AAAAAJ&amp;hl=en">Google Scholar</a>
@@ -106,57 +123,39 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="pic"><img src="portrait.jpg" alt="Photo of M. M. Aflatun Kawsar" width="360" height="450"></div>
 </div></header>
 
+<section class="news" aria-labelledby="newsh"><div class="wrap">
+  <h2 id="newsh">Recent news</h2>
+  <ul>
+    <li><b>Aug 2026</b><span>Started my MS and joined the Ingram School of Engineering at Texas State as a Graduate Instructional Assistant.</span></li>
+    <li><b>Mar 2026</b><span>Our paper on circular economy in construction <a href="https://doi.org/10.56578/jisda010104">was published</a> in the Journal of Intelligent Sustainability and Decision Analytics.</span></li>
+    <li><b>2025</b><span>Our paper on emergency room waiting times <a href="https://doi.org/10.46254/wc02.20250130">appeared</a> in the IEOM World Congress proceedings.</span></li>
+  </ul>
+</div></section>
+
 <section class="band" id="research"><div class="wrap">
   <h2 class="reveal">What I work on</h2>
-  <p class="lede reveal">Three threads run through my work: predicting what will happen, deciding what to do about it, and designing systems that waste less.</p>
+  <p class="lede reveal">Three questions guide my work right now.</p>
   <div class="themes">
     <article class="card reveal">
-      <svg viewBox="0 0 300 160" role="img" aria-label="Line chart of predicted versus actual waiting times">
-        <g stroke="var(--line)" stroke-width="1">
-          <line x1="30" y1="130" x2="280" y2="130"/><line x1="30" y1="95" x2="280" y2="95"/><line x1="30" y1="60" x2="280" y2="60"/><line x1="30" y1="25" x2="280" y2="25"/></g>
-        <polyline fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4" points="30,110 65,92 100,100 135,62 170,70 205,40 240,58 280,35"/>
-        <polyline fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="30,114 65,96 100,95 135,66 170,66 205,45 240,55 280,38"/>
-        <circle cx="280" cy="38" r="5" fill="var(--acc)"/>
-        <text x="36" y="150" font-size="12" fill="var(--mute)" font-family="Inter">Actual wait</text><text x="160" y="150" font-size="12" fill="var(--acc)" font-family="Inter">Model forecast</text>
-      </svg>
+      <svg viewBox="0 0 300 160" role="img" aria-label="Average wait in minutes by urgency in the project dataset: critical 18, high 43, medium 94, low 174" font-family="Inter,sans-serif"><text x="12" y="20" font-size="13" fill="var(--mute)">Average wait in the project data, minutes</text><text x="78" y="49" text-anchor="end" font-size="13" fill="var(--ink)">Critical</text><rect x="88" y="34" width="17" height="20" rx="4" fill="var(--acc)"/><text x="112" y="49" font-size="13" font-weight="600" fill="var(--ink)">18</text><text x="78" y="77" text-anchor="end" font-size="13" fill="var(--ink)">High</text><rect x="88" y="62" width="40" height="20" rx="4" fill="var(--acc)"/><text x="135" y="77" font-size="13" font-weight="600" fill="var(--ink)">43</text><text x="78" y="105" text-anchor="end" font-size="13" fill="var(--ink)">Medium</text><rect x="88" y="90" width="86" height="20" rx="4" fill="var(--acc)"/><text x="181" y="105" font-size="13" font-weight="600" fill="var(--ink)">94</text><text x="78" y="133" text-anchor="end" font-size="13" fill="var(--ink)">Low</text><rect x="88" y="118" width="160" height="20" rx="4" fill="var(--acc)"/><text x="255" y="133" font-size="13" font-weight="600" fill="var(--ink)">174</text></svg>
       <span class="k">Healthcare analytics</span>
-      <h3>Predicting ER waiting times</h3>
-      <p>I built a machine learning pipeline that forecasts how long emergency room patients will wait. I compared Random Forest, XGBoost and LightGBM, then tuned the best one, so hospitals can plan staff and beds ahead of time.</p>
-      <a class="more" href="https://github.com/aflatunkawsar/ER-Wait-Time-Prediction">Code and paper →</a>
+      <h3>How long will an ER patient wait?</h3>
+      <p>I use machine learning to forecast emergency room waiting times from urgency, staffing and time of day. A forecast like this could help a hospital see pressure building before the waiting room fills up.</p>
+      <div class="mores"><a class="more" href="https://doi.org/10.46254/wc02.20250130">Paper →</a><a class="more" href="https://github.com/aflatunkawsar/ER-Wait-Time-Prediction">Project code →</a></div>
     </article>
     <article class="card reveal">
-      <svg viewBox="0 0 300 160" role="img" aria-label="Network of enablers connected by arrows in levels">
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
-        <g stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ar)" fill="none">
-          <path d="M70 125 L120 88"/><path d="M150 125 L150 92"/><path d="M230 125 L180 88"/><path d="M135 70 L110 42"/><path d="M165 70 L190 42"/></g>
-        <g font-family="Inter" font-size="11" text-anchor="middle">
-          <rect x="40" y="125" width="60" height="24" rx="12" fill="var(--accbg)"/><text x="70" y="141" fill="var(--ink)">Policy</text>
-          <rect x="120" y="125" width="60" height="24" rx="12" fill="var(--accbg)"/><text x="150" y="141" fill="var(--ink)">Awareness</text>
-          <rect x="200" y="125" width="60" height="24" rx="12" fill="var(--accbg)"/><text x="230" y="141" fill="var(--ink)">Finance</text>
-          <rect x="100" y="68" width="100" height="24" rx="12" fill="var(--acc)"/><text x="150" y="84" fill="var(--bg)">Design for reuse</text>
-          <rect x="60" y="16" width="80" height="24" rx="12" fill="var(--warm)"/><text x="100" y="32" fill="#fff">Less waste</text>
-          <rect x="160" y="16" width="80" height="24" rx="12" fill="var(--warm)"/><text x="200" y="32" fill="#fff">Lower cost</text></g>
-      </svg>
+      <svg viewBox="0 0 300 160" role="img" aria-label="Simplified hierarchy from the paper: government support, management commitment and knowledge at the base drive technology and supply chains, then material reuse, then remanufacturing" font-family="Inter,sans-serif" font-size="12.5" text-anchor="middle"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs><g stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ar)"><path d="M52 127 V116"/><path d="M150 127 V116"/><path d="M248 127 V116"/><path d="M150 87 V76"/><path d="M150 47 V36"/></g><rect x="80" y="8" width="140" height="26" rx="6" fill="var(--accbg)"/><text x="150.0" y="25" fill="var(--ink)">Remanufacturing</text><rect x="25" y="48" width="250" height="26" rx="6" fill="var(--accbg)"/><text x="150.0" y="65" fill="var(--ink)">Material reuse and deconstruction</text><rect x="25" y="88" width="250" height="26" rx="6" fill="var(--accbg)"/><text x="150.0" y="105" fill="var(--ink)">Technology, data and supply chains</text><rect x="6" y="128" width="92" height="26" rx="6" fill="var(--acc)"/><text x="52.0" y="145" fill="var(--bg)">Government</text><rect x="104" y="128" width="92" height="26" rx="6" fill="var(--acc)"/><text x="150.0" y="145" fill="var(--bg)">Leadership</text><rect x="202" y="128" width="92" height="26" rx="6" fill="var(--acc)"/><text x="248.0" y="145" fill="var(--bg)">Knowledge</text></svg>
       <span class="k">Sustainability</span>
-      <h3>Circular economy in construction</h3>
-      <p>Construction produces huge amounts of waste. With interpretive structural modeling, I mapped which factors drive circular economy adoption in Bangladesh's construction industry and how they depend on one another, showing where policy should push first.</p>
-      <a class="more" href="https://doi.org/10.56578/jisda010104">Read the paper →</a>
+      <h3>What gets construction to waste less?</h3>
+      <p>We mapped how 12 enablers of circular economy depend on one another in Bangladesh's construction industry. Three sit at the base and drive the rest: government support, commitment from top management, and knowledge of the circular economy.</p>
+      <div class="mores"><a class="more" href="https://doi.org/10.56578/jisda010104">Paper →</a></div>
     </article>
     <article class="card reveal">
-      <svg viewBox="0 0 300 160" role="img" aria-label="Map of a depot connected to customer stops by optimized routes">
-        <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M150 85 L95 45 L50 70 L70 120 L150 85" stroke="var(--acc)"/>
-          <path d="M150 85 L210 35 L265 60 L250 115 L190 130 L150 85" stroke="var(--warm)"/></g>
-        <g fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5">
-          <circle cx="95" cy="45" r="6"/><circle cx="50" cy="70" r="6"/><circle cx="70" cy="120" r="6"/>
-          <circle cx="210" cy="35" r="6"/><circle cx="265" cy="60" r="6"/><circle cx="250" cy="115" r="6"/><circle cx="190" cy="130" r="6"/></g>
-        <rect x="140" y="75" width="20" height="20" rx="4" fill="var(--ink)"/>
-        <text x="150" y="112" font-size="11" text-anchor="middle" fill="var(--mute)" font-family="Inter">Depot</text>
-      </svg>
+      <svg viewBox="0 0 300 160" role="img" aria-label="Diagram of an optimization problem: a feasible region bounded by constraints, with the best solution at a corner" font-family="Inter,sans-serif" font-size="13"><path d="M50 135V45L130 30L205 72L228 135Z" fill="var(--accbg)"/><g fill="none" stroke="var(--acc)" stroke-width="2"><path d="M50 45L130 30L205 72L228 135"/></g><path d="M50 14V135H285" fill="none" stroke="var(--mute)" stroke-width="1.5"/><path d="M155 26L255 118" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="205" cy="72" r="6" fill="var(--warm)"/><text x="216" y="68" font-weight="600" fill="var(--ink)">Best plan</text><text x="78" y="98" fill="var(--ink)">Possible plans</text></svg>
       <span class="k">Optimization</span>
-      <h3>Logistics and operations</h3>
-      <p>In my graduate coursework I model and solve linear, integer and nonlinear optimization problems in Gurobi. I'm especially drawn to logistics: getting goods and services where they are needed at the lowest cost, even when demand is uncertain.</p>
-      <a class="more" href="#contact">Interested in collaborating? →</a>
+      <h3>What is the best decision we can make?</h3>
+      <p>A forecast only helps if someone acts on it. In my graduate work I'm building depth in linear, integer and nonlinear optimization with Gurobi and Python, with supply chains and logistics as the applications I care about most.</p>
+      <div class="mores"><a class="more" href="#contact">Working on something similar? →</a></div>
     </article>
   </div>
 </div></section>
@@ -165,11 +164,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <h2 class="reveal">Papers</h2>
   <p class="lede reveal">Full details are in my <a href="cv.pdf">CV</a> and on <a href="https://scholar.google.com/citations?user=zPE866AAAAAJ&amp;hl=en">Google Scholar</a>.</p>
   <div class="papers reveal">
-    <div class="paper"><div class="y">2026</div><div><div class="t">Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh</div><div class="v"><b>Kawsar</b> et al. · Journal of Intelligent Sustainability and Decision Analytics</div></div>
+    <div class="paper"><div class="y">2026</div><div><div class="t">Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh</div><div class="v"><b>Kawsar</b> et al. · Journal of Intelligent Sustainability and Decision Analytics</div><p class="tk">Policy, leadership and knowledge come first. Technology and reuse practices follow from them.</p></div>
       <div class="acts"><a class="btn" href="https://doi.org/10.56578/jisda010104">Paper</a><button class="btn" data-bib="0">Cite</button></div></div>
-    <div class="paper"><div class="y">2025</div><div><div class="t">Predictive Modeling of Patient Waiting Times in the Emergency Room Using Supervised Learning</div><div class="v"><b>Kawsar</b>, Hasan &amp; Ghoshal · IEOM World Congress, Windsor, Canada</div></div>
-      <div class="acts"><a class="btn" href="https://doi.org/10.46254/wc02.20250130">Paper</a><a class="btn" href="https://github.com/aflatunkawsar/ER-Wait-Time-Prediction">Code</a><button class="btn" data-bib="1">Cite</button></div></div>
-    <div class="paper"><div class="y">2022</div><div><div class="t">Design, Fabrication, and Performance Analysis of an Eco-friendly Gutter Cleaner</div><div class="v">Uddin, Azrin, <b>Kawsar</b> et al. · ICMMPE 2022, DUET, Bangladesh</div></div>
+    <div class="paper"><div class="y">2025</div><div><div class="t">Predictive Modeling of Patient Waiting Times in the Emergency Room Using Supervised Learning</div><div class="v"><b>Kawsar</b>, Hasan &amp; Ghoshal · IEOM World Congress, Windsor, Canada</div><p class="tk">Compares supervised learning models for forecasting how long emergency patients wait.</p></div>
+      <div class="acts"><a class="btn" href="https://doi.org/10.46254/wc02.20250130">Paper</a><button class="btn" data-bib="1">Cite</button></div></div>
+    <div class="paper"><div class="y">2022</div><div><div class="t">Design, Fabrication, and Performance Analysis of an Eco-friendly Gutter Cleaner</div><div class="v">Uddin, Azrin, <b>Kawsar</b> et al. · ICMMPE 2022, DUET, Bangladesh</div><p class="tk">An undergraduate team project: we designed, built and tested a gutter-cleaning machine.</p></div>
       <div class="acts"><button class="btn" data-bib="2">Cite</button></div></div>
   </div>
 </div></section>
@@ -177,20 +176,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <section class="band" id="teaching"><div class="wrap teach">
   <div class="reveal">
     <h2>Teaching</h2>
-    <p>Teaching is how I learned to explain models clearly. In Dhaka I taught operations research, statistics, and production and operations management to undergraduates, co-supervised theses and helped redesign how courses were assessed.</p>
-    <p>At Texas State I support Engineering Economic Analysis and Probabilistic Operations Research.</p>
+    <p>At the European University of Bangladesh I planned and taught undergraduate theory and lab courses, co-supervised thesis research, and helped bring outcome-based education into the curriculum.</p>
+    <p>At Texas State I now support students in Engineering Economic Analysis and Probabilistic Operations Research.</p>
   </div>
-  <div class="stats reveal">
-    <div class="stat"><b>2.5 yrs</b><span>Lecturer, European University of Bangladesh</span></div>
-    <div class="stat"><b>2</b><span>courses supported at Texas State, Fall 2026</span></div>
-    <div class="stat"><b>OR · Stats</b><span>core subjects taught</span></div>
-    <div class="stat"><b>Theses</b><span>co-supervised undergraduate research</span></div>
+  <div class="reveal">
+    <h3>Subjects I have taught</h3>
+    <ul class="subj"><li>Operations research</li><li>Statistics</li><li>Production and operations management</li><li>Manufacturing</li></ul>
   </div>
+</div></section>
+
+<section id="about"><div class="wrap story reveal">
+  <h2>How I got here</h2>
+  <p>I studied Industrial and Production Engineering at MIST in Dhaka. During my degree I spent time in a steel re-rolling mill in Chattogram, doing time studies and looking for practical ways to improve production.</p>
+  <p>My thesis with Dr. Syed Mithun Ali on circular economy in construction grew into my first journal paper. After graduating I became a lecturer, and in 2026 I moved to San Marcos, Texas, for graduate study.</p>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap reveal">
   <h2>Let's talk</h2>
-  <p>I'm always glad to hear about research in optimization, analytics and logistics, or just to compare notes.</p>
+  <p>If you work on optimization, healthcare operations or supply chains, I'd be glad to hear from you.</p>
   <div class="links">
     <a class="btn pri" href="mailto:mmaflatunkawsar@gmail.com">mmaflatunkawsar@gmail.com</a>
     <button class="btn" data-copy="mmaflatunkawsar@gmail.com">Copy email</button>
@@ -208,6 +211,8 @@ const bibs=[
   title   = {Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh},
   author  = {Kawsar, M. M. A. and Shamim, K. F. and Islam, S. and Taqi, H. M. M. and Sarker, S. and Ali, S. M.},
   journal = {Journal of Intelligent Sustainability and Decision Analytics},
+  volume  = {1},
+  number  = {1},
   pages   = {58--100},
   year    = {2026},
   doi     = {10.56578/jisda010104}
