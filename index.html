@@ -11,201 +11,310 @@
 <meta property="og:description" content="Optimization and machine learning for hospitals, supply chains and logistics.">
 <meta property="og:url" content="https://aflatunkawsar.github.io/">
 <meta property="og:image" content="https://aflatunkawsar.github.io/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237cc4e4'/%3E%3Cg fill='none' stroke='%23123441' stroke-width='1.6'%3E%3Cellipse cx='15' cy='17' rx='12' ry='10'/%3E%3Cellipse cx='16' cy='18' rx='7.5' ry='6'/%3E%3C/g%3E%3Ccircle cx='17' cy='18.5' r='3' fill='%23c4146f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--band:light-dark(#f3f5f8,#181b1f);--ink:light-dark(#16181b,#ebecee);--mute:light-dark(#5a6069,#a2a8b1);--line:light-dark(#e2e5e9,#2a2e34);--acc:light-dark(#1a56c4,#82a9f5);--accbg:light-dark(#e7eefc,#1b2944);--warm:light-dark(#e0822f,#f0a35e)}
+/* Colours follow a printed nautical chart: buff land, blue water, magenta marks. */
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#0b1d26);--ink:light-dark(#102a35,#eaf3f5);--soft:light-dark(#3f5762,#adc3cb);
+--rule:light-dark(#102a3530,#eaf3f530);--land:light-dark(#f7e3ad,#2b2a1c);--sea:light-dark(#bfe3f2,#0f3547);
+--deep:light-dark(#7cc4e4,#2f86ab);--mark:light-dark(#b80f66,#ff7dba);--onmark:light-dark(#ffffff,#2b0418)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0;line-height:1.12}
-h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}
-h3{font-size:21px;margin:14px 0 6px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:8px;height:58px}
-nav .name{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;color:var(--ink);margin-right:auto;white-space:nowrap}
-nav .scroll{display:flex;overflow-x:auto;scrollbar-width:none}
-nav .scroll a{flex:none;color:var(--mute);font-size:15px;font-weight:500;padding:8px 10px}
-nav .scroll a:hover{color:var(--ink);text-decoration:none}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--mark)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:clamp(28px,3.6vw,42px)}
+p{margin:0 0 16px;max-width:62ch;text-wrap:pretty}
 button{font:inherit;color:inherit;cursor:pointer}
-.icon{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
-.icon:hover{background:var(--band);color:var(--ink)}
-.hero{padding:72px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
-.hi{font-size:20px;font-weight:600;color:var(--warm);margin:0 0 10px}
-.hero h1{font-size:clamp(36px,6vw,54px);line-height:1.04;margin-bottom:22px}
-.hero h1 em{font-style:italic;font-weight:500;color:var(--acc)}
-.hero p{font-size:18px;color:var(--mute);max-width:36em;margin:0 0 14px}
-.hero p strong{color:var(--ink);font-weight:600}
-.pic{position:relative;justify-self:center;width:min(100%,360px)}
-.pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:24px;position:relative;z-index:1}
-.pic::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:24px;background:var(--accbg)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;transition:border-color .2s,background .2s,transform .2s}
-.btn:hover{border-color:var(--acc);background:var(--accbg);text-decoration:none;transform:translateY(-1px)}
-.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.pri:hover{background:var(--acc);border-color:var(--acc)}
-section{padding:76px 0}
-.band{background:var(--band)}
-.lede{color:var(--mute);max-width:42em;margin:0 0 36px;font-size:18px}
-.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px color-mix(in srgb,var(--ink) 50%,transparent)}
-.card svg{width:100%;height:auto;border-radius:12px;background:var(--band)}
-.card p{color:var(--mute);font-size:15.5px;margin:0 0 14px;flex:1}
-.card .more{font-size:15px;font-weight:600}
-.k{align-self:flex-start;display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--accbg);padding:3px 10px;border-radius:999px;margin-top:16px}
-.papers{display:grid;gap:4px}
-.paper{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
-.paper:last-child{border-bottom:1px solid var(--line)}
-.paper .y{font-family:"Source Serif 4",serif;font-size:22px;color:var(--mute)}
-.paper .t{font-weight:600;font-size:17.5px;line-height:1.4}
-.paper .v{font-size:15px;color:var(--mute)}
-.paper .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.paper .acts .btn{min-height:36px;padding:5px 13px;font-size:14px}
-.teach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
-.stat b{display:block;font-family:"Source Serif 4",serif;font-size:34px;line-height:1.1;color:var(--acc)}
-.stat span{font-size:14.5px;color:var(--mute)}
-.contact{text-align:center;padding:90px 0}
-.contact h2{font-size:clamp(30px,5vw,42px)}
-.contact p{color:var(--mute);max-width:34em;margin:0 auto 26px;font-size:18px}
-.contact .links{justify-content:center}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;pointer-events:none;transition:all .25s;z-index:10}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.hero .wrap,.teach{grid-template-columns:1fr;gap:36px}.pic{width:min(78%,320px);justify-self:start;order:-1}.themes{grid-template-columns:1fr}.hero{padding-top:40px}}
-@media(max-width:600px){.paper{grid-template-columns:1fr;gap:6px}.paper .acts{justify-content:flex-start}nav .scroll{display:none}section{padding:56px 0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-.news{padding:44px 0;border-top:1px solid var(--line)}
-.news h2{font-size:24px}
-.news ul{list-style:none;margin:0;padding:0}
-.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:9px 0}
-.news li b{font-weight:600;color:var(--acc)}
-.mores{display:flex;flex-wrap:wrap;gap:6px 20px}
-.paper .tk{margin:6px 0 0;font-size:16px}
-.subj{list-style:none;margin:10px 0 0;padding:0}
-.subj li{padding:12px 0;border-top:1px solid var(--line);font-size:18px}
-.story p{max-width:42em;font-size:18px;margin:0 0 14px}
-@media(max-width:600px){.news{padding:36px 0}.news li{grid-template-columns:1fr;gap:0}}
+.in{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{display:flex;align-items:center;gap:6px;min-height:60px}
+nav .name{font:500 20px/1.2 Newsreader,Georgia,serif;margin-right:auto;text-decoration:none;white-space:nowrap}
+nav .links{display:flex}
+nav .links a{padding:12px;font-size:16px;font-weight:500;text-decoration:none}
+nav .links a:hover{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px}
+#theme{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+#theme:hover{color:var(--mark)}
+
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:9px 20px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.pri{background:var(--mark);border-color:var(--mark);color:var(--onmark)}
+.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+.hero{position:relative;overflow:hidden;background:var(--sea);cursor:crosshair}
+.hero canvas,.contact canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-top:clamp(36px,5vw,72px)}
+.hi{font:italic 500 clamp(24px,2.6vw,32px)/1.2 Newsreader,Georgia,serif;margin-bottom:12px}
+h1{font-size:clamp(40px,4.9vw,66px);line-height:1;margin-bottom:22px}
+.hero .in p:not(.hi){font-size:18px;max-width:34em}
+.hero .row{margin-top:24px}
+/* The alternating border is the scale frame printed round a chart. */
+.frame{justify-self:center;width:min(100%,380px);padding:9px;border:1.5px solid var(--ink);--a:repeating-linear-gradient(90deg,var(--ink) 0 28px,var(--paper) 28px 56px);--b:repeating-linear-gradient(var(--paper) 0 28px,var(--ink) 28px 56px);background:var(--a) 0 0/100% 9px no-repeat,var(--a) 0 100%/100% 9px no-repeat,var(--b) 0 0/9px 100% no-repeat,var(--b) 100% 0/9px 100% no-repeat,var(--paper);cursor:default}
+.frame div{padding:2px;background:var(--paper)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hero .play{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:clamp(150px,14vw,200px);padding-bottom:26px}
+.hero .play p{margin:0;font-weight:500;background:var(--paper);padding:10px 16px;border-radius:6px;max-width:52ch;font-size:16px}
+
+.news{padding:40px 0 44px;border-bottom:1px solid var(--rule)}
+.news ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}
+.news h2{font-size:28px;margin-bottom:18px}
+.news b{display:block;color:var(--mark);font-weight:700}
+
+.lead{padding:clamp(56px,8vw,112px) 0 clamp(20px,3vw,40px)}
+.lead p{font-size:20px;margin-top:16px;color:var(--soft)}
+.study{padding:clamp(44px,6vw,88px) 0}
+.study .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.study h3{margin-bottom:18px}
+.study .go{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:600}
+.study .go a{padding:8px 0}
+.land{background:var(--land)}.sea{background:var(--sea)}
+.study.flip .in>:first-child{order:2}
+.study.flip .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+figure{margin:0}
+figcaption{font-size:15px;margin-top:12px;color:var(--soft)}
+#lp{margin:30px 0 12px}
+figure svg{display:block;width:100%;overflow:visible}
+svg text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink)}
+.say{font-size:18px;font-weight:600;min-height:3.2em;margin:0 0 12px;max-width:none}
+label{display:grid;grid-template-columns:minmax(0,1fr) auto;font-weight:600;font-size:16px}
+label input{grid-column:1/-1}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+input::-webkit-slider-runnable-track{height:3px;background:var(--ink)}
+input::-moz-range-track{height:3px;background:var(--ink)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:var(--mark);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
+input::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:var(--mark);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px;margin-top:18px}
+
+.map{position:relative;display:grid;gap:20px}
+.map svg{position:absolute;inset:0;height:100%;pointer-events:none}
+.map div{position:relative;display:flex;justify-content:center;gap:clamp(6px,1.4vw,16px)}
+.map button{flex:0 1 200px;min-height:50px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);font-size:15px;font-weight:600;line-height:1.2;transition:background .25s,color .25s}
+.map button:hover{border-color:var(--mark)}
+.map button.hit{background:var(--deep);color:#06202b}
+.map button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--onmark)}
+
+.papers{padding:clamp(56px,8vw,112px) 0}
+.papers h2{margin-bottom:12px}
+.papers article{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px 32px;padding:30px 0;border-top:1.5px solid var(--ink)}
+.papers article:first-of-type{margin-top:34px}
+.papers .y{font:italic 500 44px/1 Newsreader,Georgia,serif;color:var(--mark)}
+.papers h3{font-size:clamp(22px,2.3vw,28px);line-height:1.18;letter-spacing:-.005em;text-wrap:pretty}
+.papers .v{color:var(--soft);font-size:16px;margin:8px 0}
+.papers .tk{margin:0;font-size:18px}
+.papers .row{align-items:flex-start;flex-wrap:nowrap}
+
+.teach{background:var(--land);padding:clamp(56px,8vw,112px) 0}
+.teach .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(28px,5vw,80px);align-items:center}
+.teach h2{margin-bottom:20px}
+.teach ul{list-style:none;margin:0;padding:0;font:italic 500 clamp(32px,4.8vw,60px)/1.08 Newsreader,Georgia,serif;letter-spacing:-.015em}
+.teach li{padding:12px 0}
+.teach li:nth-child(even){padding-left:12%}
+
+.way{padding:clamp(56px,8vw,112px) 0}
+.way ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.way li{position:relative;padding:34px 28px 0 0;border-top:3px dashed var(--mark)}
+.way li:last-child{border-top-color:transparent;padding-right:0}
+.way li::before{content:"";position:absolute;left:0;top:-13px;width:23px;height:23px;border-radius:50%;background:var(--paper);border:3px solid var(--mark)}
+.way li:last-child::before{background:var(--mark)}
+.way b{display:block;font:italic 500 30px/1.1 Newsreader,Georgia,serif;margin-bottom:10px}
+.way p{font-size:17px}
+
+.contact{position:relative;overflow:hidden;background:var(--sea);text-align:center;padding:clamp(84px,12vw,170px) 0}
+.contact .in{position:relative}
+.contact h2{font-size:clamp(52px,9vw,112px)}
+.contact p{margin:20px auto 28px;font-size:20px;max-width:26em;font-weight:500}
+.contact .row{justify-content:center}
+footer{padding:22px 0;font-size:15px}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);opacity:0;background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:6px;font-weight:600;font-size:16px;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+
+@media(max-width:900px){
+.hero .in,.study .in,.study.flip .in,.teach .in{grid-template-columns:minmax(0,1fr)}
+.study.flip .in>:first-child{order:0}
+.frame{width:min(80%,320px);justify-self:start}
+.way ol{grid-template-columns:minmax(0,1fr);margin-left:11px}
+.way li{border-top:0;border-left:3px dashed var(--mark);padding:0 0 30px 32px}
+.way li:last-child{border-left-color:transparent;padding-bottom:0}
+.way li::before{left:-13px;top:4px}
+.papers article{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+.hero .play{padding-top:230px}
+nav .in{flex-wrap:wrap;gap:0 6px;padding-top:4px}
+nav .links{order:9;width:100%;overflow-x:auto;scrollbar-width:none;margin-left:-5px}
+nav .links a{flex:none;padding:10px 5px;font-size:15px}
+html{scroll-padding-top:104px}
+.news ul,.dials{grid-template-columns:minmax(0,1fr)}
+.map{gap:16px}.map button{font-size:13.5px;padding:6px 5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap">
+<nav aria-label="Main"><div class="in">
   <a class="name" href="#top">M. M. Aflatun Kawsar</a>
-  <div class="scroll"><a href="#research">Research</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  <a class="btn" href="cv.pdf" style="min-height:38px;padding:6px 14px">CV</a>
-  <button class="icon" id="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <div class="links"><a href="#research">Research</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a><a href="#about">About</a><a href="#contact">Contact</a><a href="cv.pdf">CV</a></div>
+  <button id="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <p class="hi">Hi, I'm Aflatun.</p>
-    <h1>I use optimization and data to make systems that serve people <em>work better</em>.</h1>
-    <p>I'm an <strong>MS student in Industrial Engineering at Texas State University</strong>, where I'm also a Graduate Instructional Assistant. I work with operations research and machine learning, mostly on problems in healthcare, supply chains and sustainability.</p>
-    <p>Before Texas, I taught operations research and statistics for two and a half years as a <strong>university lecturer in Dhaka</strong>.</p>
-    <div class="links">
-      <a class="btn pri" href="#research">See my research</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=zPE866AAAAAJ&amp;hl=en">Google Scholar</a>
-      <a class="btn" href="https://github.com/aflatunkawsar">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/mmaflatunkawsar/">LinkedIn</a>
+<main id="top">
+<header class="hero" id="hero">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="in">
+    <div>
+      <p class="hi">Hi, I'm Aflatun.</p>
+      <h1>I use optimization and data to make systems that serve people work better.</h1>
+      <p>I'm an <strong>MS student in Industrial Engineering at Texas State University</strong>, where I'm also a Graduate Instructional Assistant. I work with operations research and machine learning, mostly on problems in healthcare, supply chains and sustainability.</p>
+      <p>Before Texas, I taught operations research and statistics for two and a half years as a <strong>university lecturer in Dhaka</strong>.</p>
+      <div class="row">
+        <a class="btn pri" href="#research">See my research</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=zPE866AAAAAJ&amp;hl=en">Google Scholar</a>
+        <a class="btn" href="https://github.com/aflatunkawsar">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/mmaflatunkawsar/">LinkedIn</a>
+      </div>
     </div>
+    <div class="frame"><div><img src="portrait.jpg" alt="Aflatun smiling on a tree-lined path, wearing a light bomber jacket" width="1000" height="1250"></div></div>
   </div>
-  <div class="pic"><img src="portrait.jpg" alt="Photo of M. M. Aflatun Kawsar" width="360" height="450"></div>
-</div></header>
+  <div class="in play">
+    <p id="fate" role="status">Optimization is a search for the lowest point. Tap the water and a marble will look for it.</p>
+    <button class="btn" id="drop">Drop a marble</button>
+  </div>
+</header>
 
-<section class="news" aria-labelledby="newsh"><div class="wrap">
+<section class="news" aria-labelledby="newsh"><div class="in">
   <h2 id="newsh">Recent news</h2>
   <ul>
-    <li><b>Aug 2026</b><span>Started my MS and joined the Ingram School of Engineering at Texas State as a Graduate Instructional Assistant.</span></li>
-    <li><b>Mar 2026</b><span>Our paper on circular economy in construction <a href="https://doi.org/10.56578/jisda010104">was published</a> in the Journal of Intelligent Sustainability and Decision Analytics.</span></li>
-    <li><b>2025</b><span>Our paper on emergency room waiting times <a href="https://doi.org/10.46254/wc02.20250130">appeared</a> in the IEOM World Congress proceedings.</span></li>
+    <li><b>August 2026</b>Started my MS and joined the Ingram School of Engineering at Texas State as a Graduate Instructional Assistant.</li>
+    <li><b>March 2026</b>Our paper on circular economy in construction <a href="https://doi.org/10.56578/jisda010104">was published</a> in the Journal of Intelligent Sustainability and Decision Analytics.</li>
+    <li><b>2025</b>Our paper on emergency room waiting times <a href="https://doi.org/10.46254/wc02.20250130">appeared</a> in the IEOM World Congress proceedings.</li>
   </ul>
 </div></section>
 
-<section class="band" id="research"><div class="wrap">
-  <h2 class="reveal">What I work on</h2>
-  <p class="lede reveal">Three questions guide my work right now.</p>
-  <div class="themes">
-    <article class="card reveal">
-      <svg viewBox="0 0 300 160" role="img" aria-label="Average wait in minutes by urgency in the project dataset: critical 18, high 43, medium 94, low 174" font-family="Inter,sans-serif"><text x="12" y="20" font-size="13" fill="var(--mute)">Average wait in the project data, minutes</text><text x="78" y="49" text-anchor="end" font-size="13" fill="var(--ink)">Critical</text><rect x="88" y="34" width="17" height="20" rx="4" fill="var(--acc)"/><text x="112" y="49" font-size="13" font-weight="600" fill="var(--ink)">18</text><text x="78" y="77" text-anchor="end" font-size="13" fill="var(--ink)">High</text><rect x="88" y="62" width="40" height="20" rx="4" fill="var(--acc)"/><text x="135" y="77" font-size="13" font-weight="600" fill="var(--ink)">43</text><text x="78" y="105" text-anchor="end" font-size="13" fill="var(--ink)">Medium</text><rect x="88" y="90" width="86" height="20" rx="4" fill="var(--acc)"/><text x="181" y="105" font-size="13" font-weight="600" fill="var(--ink)">94</text><text x="78" y="133" text-anchor="end" font-size="13" fill="var(--ink)">Low</text><rect x="88" y="118" width="160" height="20" rx="4" fill="var(--acc)"/><text x="255" y="133" font-size="13" font-weight="600" fill="var(--ink)">174</text></svg>
-      <span class="k">Healthcare analytics</span>
-      <h3>How long will an ER patient wait?</h3>
-      <p>I use machine learning to forecast emergency room waiting times from urgency, staffing and time of day. A forecast like this could help a hospital see pressure building before the waiting room fills up.</p>
-      <div class="mores"><a class="more" href="https://doi.org/10.46254/wc02.20250130">Paper →</a><a class="more" href="https://github.com/aflatunkawsar/ER-Wait-Time-Prediction">Project code →</a></div>
-    </article>
-    <article class="card reveal">
-      <svg viewBox="0 0 300 160" role="img" aria-label="Simplified hierarchy from the paper: government support, management commitment and knowledge at the base drive technology and supply chains, then material reuse, then remanufacturing" font-family="Inter,sans-serif" font-size="12.5" text-anchor="middle"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs><g stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ar)"><path d="M52 127 V116"/><path d="M150 127 V116"/><path d="M248 127 V116"/><path d="M150 87 V76"/><path d="M150 47 V36"/></g><rect x="80" y="8" width="140" height="26" rx="6" fill="var(--accbg)"/><text x="150.0" y="25" fill="var(--ink)">Remanufacturing</text><rect x="25" y="48" width="250" height="26" rx="6" fill="var(--accbg)"/><text x="150.0" y="65" fill="var(--ink)">Material reuse and deconstruction</text><rect x="25" y="88" width="250" height="26" rx="6" fill="var(--accbg)"/><text x="150.0" y="105" fill="var(--ink)">Technology, data and supply chains</text><rect x="6" y="128" width="92" height="26" rx="6" fill="var(--acc)"/><text x="52.0" y="145" fill="var(--bg)">Government</text><rect x="104" y="128" width="92" height="26" rx="6" fill="var(--acc)"/><text x="150.0" y="145" fill="var(--bg)">Leadership</text><rect x="202" y="128" width="92" height="26" rx="6" fill="var(--acc)"/><text x="248.0" y="145" fill="var(--bg)">Knowledge</text></svg>
-      <span class="k">Sustainability</span>
-      <h3>What gets construction to waste less?</h3>
-      <p>We mapped how 12 enablers of circular economy depend on one another in Bangladesh's construction industry. Three sit at the base and drive the rest: government support, commitment from top management, and knowledge of the circular economy.</p>
-      <div class="mores"><a class="more" href="https://doi.org/10.56578/jisda010104">Paper →</a></div>
-    </article>
-    <article class="card reveal">
-      <svg viewBox="0 0 300 160" role="img" aria-label="Diagram of an optimization problem: a feasible region bounded by constraints, with the best solution at a corner" font-family="Inter,sans-serif" font-size="13"><path d="M50 135V45L130 30L205 72L228 135Z" fill="var(--accbg)"/><g fill="none" stroke="var(--acc)" stroke-width="2"><path d="M50 45L130 30L205 72L228 135"/></g><path d="M50 14V135H285" fill="none" stroke="var(--mute)" stroke-width="1.5"/><path d="M155 26L255 118" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="205" cy="72" r="6" fill="var(--warm)"/><text x="216" y="68" font-weight="600" fill="var(--ink)">Best plan</text><text x="78" y="98" fill="var(--ink)">Possible plans</text></svg>
-      <span class="k">Optimization</span>
-      <h3>What is the best decision we can make?</h3>
-      <p>A forecast only helps if someone acts on it. In my graduate work I'm building depth in linear, integer and nonlinear optimization with Gurobi and Python, with supply chains and logistics as the applications I care about most.</p>
-      <div class="mores"><a class="more" href="#contact">Working on something similar? →</a></div>
-    </article>
+<div id="research">
+<div class="lead"><div class="in">
+  <h2>What I work on</h2>
+  <p>Three questions guide my work right now. Each picture below is live, so try it.</p>
+</div></div>
+
+<section class="study"><div class="in">
+  <div>
+    <h3>How long will an ER patient wait?</h3>
+    <p>I use machine learning to forecast emergency room waiting times from urgency, staffing and time of day. A forecast like this could help a hospital see pressure building before the waiting room fills up.</p>
+    <div class="go"><a href="https://doi.org/10.46254/wc02.20250130">Read the paper</a><a href="https://github.com/aflatunkawsar/ER-Wait-Time-Prediction">See the project code</a></div>
   </div>
+  <figure>
+    <p class="say" id="ersay"></p>
+    <svg id="er" role="img" aria-label="Spread of waiting times at four urgency levels. Critical patients wait the least and low urgency patients the longest."></svg>
+    <label for="mins">Minutes since arrival <output id="minsv" for="mins"></output><input id="mins" type="range" min="5" max="300" step="5" value="60"></label>
+    <figcaption>5,000 visits in the dataset published with my project code. Each curve is scaled to its own peak.</figcaption>
+  </figure>
 </div></section>
 
-<section id="papers"><div class="wrap">
-  <h2 class="reveal">Papers</h2>
-  <p class="lede reveal">Full details are in my <a href="cv.pdf">CV</a> and on <a href="https://scholar.google.com/citations?user=zPE866AAAAAJ&amp;hl=en">Google Scholar</a>.</p>
-  <div class="papers reveal">
-    <div class="paper"><div class="y">2026</div><div><div class="t">Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh</div><div class="v"><b>Kawsar</b> et al. · Journal of Intelligent Sustainability and Decision Analytics</div><p class="tk">Policy, leadership and knowledge come first. Technology and reuse practices follow from them.</p></div>
-      <div class="acts"><a class="btn" href="https://doi.org/10.56578/jisda010104">Paper</a><button class="btn" data-bib="0">Cite</button></div></div>
-    <div class="paper"><div class="y">2025</div><div><div class="t">Predictive Modeling of Patient Waiting Times in the Emergency Room Using Supervised Learning</div><div class="v"><b>Kawsar</b>, Hasan &amp; Ghoshal · IEOM World Congress, Windsor, Canada</div><p class="tk">Compares supervised learning models for forecasting how long emergency patients wait.</p></div>
-      <div class="acts"><a class="btn" href="https://doi.org/10.46254/wc02.20250130">Paper</a><button class="btn" data-bib="1">Cite</button></div></div>
-    <div class="paper"><div class="y">2022</div><div><div class="t">Design, Fabrication, and Performance Analysis of an Eco-friendly Gutter Cleaner</div><div class="v">Uddin, Azrin, <b>Kawsar</b> et al. · ICMMPE 2022, DUET, Bangladesh</div><p class="tk">An undergraduate team project: we designed, built and tested a gutter-cleaning machine.</p></div>
-      <div class="acts"><button class="btn" data-bib="2">Cite</button></div></div>
+<section class="study flip land"><div class="in">
+  <div>
+    <h3>What gets construction to waste less?</h3>
+    <p>We mapped how 12 enablers of circular economy depend on one another in Bangladesh's construction industry. Three sit at the base and drive the rest: government support, commitment from top management, and knowledge of the circular economy.</p>
+    <div class="go"><a href="https://doi.org/10.56578/jisda010104">Read the paper</a></div>
   </div>
+  <figure>
+    <p class="say" id="mapsay" role="status"></p>
+    <div class="map" id="map"></div>
+    <figcaption>The six levels from our paper, with short names. Links follow its final reachability matrix.</figcaption>
+  </figure>
 </div></section>
 
-<section class="band" id="teaching"><div class="wrap teach">
-  <div class="reveal">
+<section class="study"><div class="in">
+  <div>
+    <h3>What is the best decision we can make?</h3>
+    <p>A forecast only helps if someone acts on it. In my graduate work I'm building depth in linear, integer and nonlinear optimization with Gurobi and Python, with supply chains and logistics as the applications I care about most.</p>
+    <div class="go"><a href="#contact">Working on something similar?</a></div>
+  </div>
+  <figure>
+    <p class="say" id="lpsay"></p>
+    <svg id="lp" role="img" aria-label="A production planning problem. The shaded area holds every possible plan and the best plan sits on a corner."></svg>
+    <div class="dials">
+      <label for="mh">Machine hours <output id="mhv"></output><input id="mh" type="range" min="40" max="120" step="5" value="80"></label>
+      <label for="lh">Labor hours <output id="lhv"></output><input id="lh" type="range" min="40" max="120" step="5" value="90"></label>
+      <label for="pb">Profit per tonne of B <output id="pbv"></output><input id="pb" type="range" min="10" max="120" step="5" value="50"></label>
+    </div>
+    <figcaption>A made-up factory with two products. A earns $40 per tonne. A tonne of A takes 2 machine hours and 1 labor hour; a tonne of B takes 1 and 2.</figcaption>
+  </figure>
+</div></section>
+</div>
+
+<section class="papers" id="papers"><div class="in">
+  <h2>Papers</h2>
+  <p>Full details are in my <a href="cv.pdf">CV</a> and on <a href="https://scholar.google.com/citations?user=zPE866AAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  <article><div class="y">2026</div><div>
+    <h3>Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh</h3>
+    <p class="v"><strong>Kawsar</strong> et al., Journal of Intelligent Sustainability and Decision Analytics</p>
+    <p class="tk">Policy, leadership and knowledge come first. Technology and reuse practices follow from them.</p></div>
+    <div class="row"><a class="btn" href="https://doi.org/10.56578/jisda010104">Paper</a><button class="btn" data-bib="0">Cite</button></div></article>
+  <article><div class="y">2025</div><div>
+    <h3>Predictive Modeling of Patient Waiting Times in the Emergency Room Using Supervised Learning</h3>
+    <p class="v"><strong>Kawsar</strong>, Hasan &amp; Ghoshal, IEOM World Congress, Windsor, Canada</p>
+    <p class="tk">Compares supervised learning models for forecasting how long emergency patients wait.</p></div>
+    <div class="row"><a class="btn" href="https://doi.org/10.46254/wc02.20250130">Paper</a><button class="btn" data-bib="1">Cite</button></div></article>
+  <article><div class="y">2022</div><div>
+    <h3>Design, Fabrication, and Performance Analysis of an Eco-friendly Gutter Cleaner</h3>
+    <p class="v">Uddin, Azrin, <strong>Kawsar</strong> et al., ICMMPE 2022, DUET, Bangladesh</p>
+    <p class="tk">An undergraduate team project: we designed, built and tested a gutter-cleaning machine.</p></div>
+    <div class="row"><button class="btn" data-bib="2">Cite</button></div></article>
+</div></section>
+
+<section class="teach" id="teaching"><div class="in">
+  <div>
     <h2>Teaching</h2>
     <p>At the European University of Bangladesh I planned and taught undergraduate theory and lab courses, co-supervised thesis research, and helped bring outcome-based education into the curriculum.</p>
     <p>At Texas State I now support students in Engineering Economic Analysis and Probabilistic Operations Research.</p>
   </div>
-  <div class="reveal">
-    <h3>Subjects I have taught</h3>
-    <ul class="subj"><li>Operations research</li><li>Statistics</li><li>Production and operations management</li><li>Manufacturing</li></ul>
-  </div>
+  <ul aria-label="Subjects I have taught"><li>Operations research</li><li>Statistics</li><li>Production and operations management</li><li>Manufacturing</li></ul>
 </div></section>
 
-<section id="about"><div class="wrap story reveal">
+<section class="way" id="about"><div class="in">
   <h2>How I got here</h2>
-  <p>I studied Industrial and Production Engineering at MIST in Dhaka. During my degree I spent time in a steel re-rolling mill in Chattogram, doing time studies and looking for practical ways to improve production.</p>
-  <p>My thesis with Dr. Syed Mithun Ali on circular economy in construction grew into my first journal paper. After graduating I became a lecturer, and in 2026 I moved to San Marcos, Texas, for graduate study.</p>
+  <ol>
+    <li><b>Dhaka</b><p>I studied Industrial and Production Engineering at MIST. My thesis with Dr.&nbsp;Syed Mithun Ali on circular economy in construction grew into my first journal paper.</p></li>
+    <li><b>Chattogram</b><p>During my degree I spent time in a steel re-rolling mill, doing time studies and looking for practical ways to improve production.</p></li>
+    <li><b>Dhaka again</b><p>After graduating I became a lecturer at the European University of Bangladesh.</p></li>
+    <li><b>San Marcos, Texas</b><p>In 2026 I moved here for graduate study at Texas State University.</p></li>
+  </ol>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap reveal">
-  <h2>Let's talk</h2>
-  <p>If you work on optimization, healthcare operations or supply chains, I'd be glad to hear from you.</p>
-  <div class="links">
-    <a class="btn pri" href="mailto:mmaflatunkawsar@gmail.com">mmaflatunkawsar@gmail.com</a>
-    <button class="btn" data-copy="mmaflatunkawsar@gmail.com">Copy email</button>
-    <a class="btn" href="cv.pdf">Download CV</a>
+<section class="contact" id="contact">
+  <canvas id="sea2" aria-hidden="true"></canvas>
+  <div class="in">
+    <h2>Let's talk</h2>
+    <p>If you work on optimization, healthcare operations or supply chains, I'd be glad to hear from you.</p>
+    <div class="row">
+      <a class="btn pri" href="mailto:mmaflatunkawsar@gmail.com">mmaflatunkawsar@gmail.com</a>
+      <button class="btn" id="mail">Copy email</button>
+      <a class="btn" href="cv.pdf">Download CV</a>
+    </div>
   </div>
-</div></section>
-
-<footer><div class="wrap"><span>© 2026 M. M. Aflatun Kawsar</span><span>San Marcos, Texas</span></div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</section>
+</main>
+<footer><div class="in"><span>© 2026 M. M. Aflatun Kawsar</span><span>San Marcos, Texas</span></div></footer>
+<div id="toast" role="status"></div>
 
 <script>
 {
+const $=id=>document.getElementById(id),root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)'),night=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>(root.dataset.theme||(night.matches?'dark':'light'))==='dark';
+
+/* ---------- Copy buttons ---------- */
 const bibs=[
 `@article{kawsar2026tism,
   title   = {Total Interpretive Structural Modeling of Circular Economy Enablers in the Construction Industry: Evidence from Bangladesh},
@@ -231,18 +340,174 @@ const bibs=[
   booktitle = {Proceedings of the International Conference on Mechanical, Manufacturing and Process Engineering (ICMMPE 2022)},
   year      = {2022}
 }`];
-const toast=document.getElementById('toast');let tt;
-const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)};
-const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){say('Copy not available here')}};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.copy)copy(b.dataset.copy,'Email copied');
-  else if(b.dataset.bib)copy(bibs[b.dataset.bib],'BibTeX citation copied');});
-const root=document.documentElement;
-document.getElementById('theme').addEventListener('click',()=>{
-  const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  const next=cur==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}});
-const rev=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rev.unobserve(en.target)}}),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+let hush;
+const copy=async(text,done)=>{
+  let m=done;try{await navigator.clipboard.writeText(text)}catch(e){m='Copying is blocked here'}
+  $('toast').textContent=m;$('toast').classList.add('on');clearTimeout(hush);hush=setTimeout(()=>$('toast').classList.remove('on'),1900)};
+document.querySelectorAll('[data-bib]').forEach(b=>b.onclick=()=>copy(bibs[b.dataset.bib],'BibTeX citation copied'));
+$('mail').onclick=()=>copy('mmaflatunkawsar@gmail.com','Email copied');
+
+/* ---------- The chart: a cost surface made of hills and dips ---------- */
+// Each entry is x, y, width, height (fractions of the canvas) and strength. Negative is a dip.
+const WIDE=[[.2,.3,.34,.42,.95],[.8,.3,.17,.36,.75],[.56,.86,.12,.2,-1],[.2,.82,.13,.09,-.66],[.9,.9,.09,.14,-.66],[.54,.2,.07,.22,-.4],[.99,.5,.05,.18,-.3],[.38,.88,.05,.12,.28]];
+const TALL=[[.4,.2,.75,.24,.95],[.35,.62,.45,.15,.65],[.62,.8,.24,.05,-1.05],[.12,.79,.15,.04,-.65],[.97,.68,.16,.07,-.45],[.36,.92,.3,.05,.3]];
+const DUSK=[[.5,.45,.3,.4,.5],[.08,.75,.2,.35,-.9],[.9,.25,.18,.4,-.95],[.8,.95,.2,.2,-.4],[.2,.05,.2,.2,-.3]];
+const cost=(S,x,y)=>S.reduce((f,[a,b,w,h,k])=>f+k*Math.exp(-(((x-a)/w)**2)-((y-b)/h)**2),0);
+const STEP=.1;
+function shade(cv,S){
+  const box=cv.getBoundingClientRect();let q=Math.min(devicePixelRatio||1,2);
+  q*=Math.min(1,Math.sqrt(3.2e6/(box.width*box.height*q*q)));
+  const W=cv.width=Math.round(box.width*q),H=cv.height=Math.round(box.height*q);
+  if(!W||!H)return null;
+  const c=cv.getContext('2d'),im=c.createImageData(W,H),d=im.data,dark=isDark();
+  const wet=dark?[[18,62,82],[15,53,71],[13,46,63],[11,40,56],[9,34,49],[8,29,43],[6,24,37]]:[[222,242,249],[206,234,245],[189,226,242],[171,217,238],[152,207,233],[134,198,228],[116,188,222]];
+  const dry=dark?[[38,40,30],[43,43,31],[49,47,33],[55,51,35]]:[[252,241,209],[250,234,189],[247,227,173],[244,219,156]];
+  const pen=dark?[150,205,222]:[24,78,98];
+  // Bell curves split into x and y parts, so each pixel only needs multiplications.
+  const X=S.map(([a,,w])=>Float32Array.from({length:W},(_,i)=>Math.exp(-(((i/W-a)/w)**2))));
+  const Y=S.map(([,b,,h,k])=>Float32Array.from({length:H},(_,j)=>k*Math.exp(-(((j/H-b)/h)**2))));
+  let up=new Float32Array(W),now=new Float32Array(W);
+  for(let j=0;j<H;j++){
+    now.fill(0);
+    for(let s=0;s<S.length;s++){const xs=X[s],y=Y[s][j];for(let i=0;i<W;i++)now[i]+=xs[i]*y}
+    for(let i=0;i<W;i++){
+      const f=now[i],l=f/STEP,band=Math.floor(l);
+      const p=f>=0?dry[Math.min(3,band>>1)]:wet[Math.min(6,-band-1)];
+      const gx=i?f-now[i-1]:0,gy=j?f-up[i]:0,g=Math.hypot(gx,gy)/STEP+1e-6;
+      const near=Math.abs(l-Math.round(l))/g,coast=Math.round(l)===0;
+      const a=Math.max(0,Math.min(1,(coast?1.1:.55)*q+.5-near))*(coast?.75:.2);
+      const o=(j*W+i)*4;
+      d[o]=p[0]+(pen[0]-p[0])*a;d[o+1]=p[1]+(pen[1]-p[1])*a;d[o+2]=p[2]+(pen[2]-p[2])*a;d[o+3]=255;
+    }
+    [up,now]=[now,up];
+  }
+  c.putImageData(im,0,0);
+  return{c,q,W,H,w:box.width,h:box.height,left:box.left,top:box.top};
+}
+const hero=$('hero'),sea=$('sea');
+let S=WIDE,view,base,best,marbles=[],raf=0;
+function chart(){
+  S=hero.clientWidth>900?WIDE:TALL;
+  view=shade(sea,S);if(!view)return;
+  const {c,q,w,h}=view;best={f:9};
+  for(let i=0;i<=120;i++)for(let j=0;j<=160;j++){const f=cost(S,i/120,j/160);if(f<best.f)best={f,x:i/120,y:j/160}}
+  // Soundings: the real depth of the surface at each spot, kept clear of the text.
+  const o=sea.getBoundingClientRect(),keep=[...hero.querySelectorAll('.in>div,.play p,.play button')].map(e=>e.getBoundingClientRect());
+  c.setTransform(q,0,0,q,0,0);c.font='italic 500 15px Newsreader, Georgia, serif';c.textAlign='center';c.fillStyle=isDark()?'rgba(200,230,240,.75)':'rgba(16,60,78,.8)';
+  for(let r=0,y=34;y<h-10;y+=58,r++)for(let x=30+(r%2)*42;x<w-14;x+=84){
+    const px=x+13*Math.sin(r*7+x),py=y+11*Math.cos(x+r),f=cost(S,px/w,py/h);
+    if(f>-.12||keep.some(b=>px>b.left-o.left-26&&px<b.right-o.left+26&&py>b.top-o.top-18&&py<b.bottom-o.top+26))continue;
+    c.fillText(Math.round(-f*50),px,py);
+  }
+  base=document.createElement('canvas');base.width=view.W;base.height=view.H;base.getContext('2d').drawImage(sea,0,0);
+  marbles.forEach(m=>{if(m.done){m.trail=[];m.gone=m.wide!==(S===WIDE)}});marbles=marbles.filter(m=>!m.gone);
+  paint();
+}
+function paint(){
+  if(!view)return;
+  const {c,q,w,h}=view,mark=isDark()?'#ff7dba':'#b80f66',rim=isDark()?'#0b1d26':'#ffffff';
+  c.setTransform(1,0,0,1,0,0);c.drawImage(base,0,0);c.setTransform(q,0,0,q,0,0);
+  marbles.forEach((m,i)=>{
+    const last=i===marbles.length-1;c.globalAlpha=last?1:.45;c.strokeStyle=c.fillStyle=mark;c.lineWidth=2.5;c.lineJoin='round';
+    c.beginPath();m.trail.forEach(([x,y],k)=>k?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.setLineDash([7,6]);c.stroke();c.setLineDash([]);
+    if(m.trail[0]){c.beginPath();c.arc(m.trail[0][0]*w,m.trail[0][1]*h,4,0,7);c.fill()}
+    if(m.done){c.beginPath();c.arc(m.x*w,m.y*h,20,0,7);c.stroke()}
+    c.beginPath();c.arc(m.x*w,m.y*h,10,0,7);c.fill();c.strokeStyle=rim;c.lineWidth=2.5;c.stroke();
+    c.globalAlpha=1;
+  });
+}
+function roll(m){
+  // Gradient descent with momentum, worked out in pixels so both directions count equally.
+  const {w,h}=view,e=.002,gx=(cost(S,m.x+e,m.y)-cost(S,m.x-e,m.y))/(2*e*w),gy=(cost(S,m.x,m.y+e)-cost(S,m.x,m.y-e))/(2*e*h);
+  m.vx=m.vx*.93-gx*46;m.vy=m.vy*.93-gy*46;
+  m.x+=m.vx/w;m.y+=m.vy/h;m.n++;
+  if(m.x<.015||m.x>.985){m.x=Math.min(.985,Math.max(.015,m.x));m.vx=0}
+  if(m.y<.015||m.y>.985){m.y=Math.min(.985,Math.max(.015,m.y));m.vy=0}
+  if(m.n%3===0)m.trail.push([m.x,m.y]);
+  if(m.n>1500||(m.n>40&&Math.hypot(m.vx,m.vy)<.05&&Math.hypot(gx,gy)<2e-4)){m.done=true;m.trail.push([m.x,m.y]);
+    const d=Math.round(-cost(S,m.x,m.y)*50),b=Math.round(-best.f*50);
+    if(m.loud)$('fate').textContent=Math.hypot((m.x-best.x)*w,(m.y-best.y)*h)<30?`Found it. At depth ${b}, this is the lowest point on the chart.`:d>0?`Stuck at depth ${d}, but there is a deeper spot at ${b}. Escaping dips like this is what makes optimization hard.`:`This marble stopped on high ground. Try another start.`;}
+}
+function tick(){raf=0;let busy=false;for(const m of marbles)if(!m.done){roll(m);if(!m.done)roll(m);busy=true}paint();if(busy)raf=requestAnimationFrame(tick)}
+function drop(x,y,loud=true){
+  if(!view)return;
+  const m={x,y,vx:0,vy:0,n:0,trail:[[x,y]],loud,wide:S===WIDE};marbles.push(m);marbles=marbles.slice(-4);
+  if(loud)$('fate').textContent='Rolling downhill…';
+  if(still.matches){while(!m.done)roll(m);paint()}else if(!raf)raf=requestAnimationFrame(tick);
+}
+hero.addEventListener('click',e=>{
+  if(e.target.closest('a,button,.frame')||String(getSelection()))return;
+  const o=sea.getBoundingClientRect();drop((e.clientX-o.left)/o.width,(e.clientY-o.top)/o.height)});
+$('drop').onclick=()=>{let x,y,k=0;const lo=S===WIDE?.72:.74;do{x=.04+.92*Math.random();y=lo+((S===WIDE?.95:.86)-lo)*Math.random()}while(cost(S,x,y)>.1&&k++<40);drop(x,y)};
+
+/* ---------- ER waits: visits per 5 minutes, counted from the project data ---------- */
+const ER={"Critical":[4,134,309,340,204,125,76,26,15,7,1,0,1],"High":[0,0,4,35,95,125,161,163,150,125,106,86,65,42,34,18,11,11,7,1,3,2,1],"Medium":[0,0,0,0,0,1,4,13,23,36,43,68,81,54,77,92,75,87,92,78,60,50,43,43,46,37,37,27,15,23,15,18,11,2,10,6,4,5,0,4,5,1,1,0,1,0,1,0,1,1],"Low":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,11,10,13,18,20,27,24,35,40,40,44,43,38,56,53,38,47,46,38,43,36,36,45,34,37,33,25,18,28,32,19,17,13,23,15,16,10,12,9,10,8,4,8,6,4,4,5,2,0,2,2,3,3,2,0,3,1,2,0,0,1,2,1,0,0,0,0,0,0,0,1,0,0,1]};
+const share=(b,t)=>{const v=100*b.slice(0,t/5).reduce((a,n)=>a+n,0)/b.reduce((a,n)=>a+n,0);return v>0&&v<1?'<1%':v>99&&v<100?'>99%':Math.round(v)+'%'};
+function er(){
+  const t=+$('mins').value,w=$('er').clientWidth,L=78,R=58,row=w<500?66:84,H=row*4+44,x=m=>L+m/450*(w-L-R);
+  let s='';
+  Object.entries(ER).forEach(([name,b],i)=>{
+    const y=row*(i+1)+4,p=[];for(let k=0;k<b.length;k+=2)p.push((b[k]||0)+(b[k+1]||0));
+    const top=Math.max(...p),pts=[[x(0),y],...p.map((v,k)=>[x(k*10+5),y-v/top*(row-14)]),[x(p.length*10),y]];
+    let d=`M${pts[0]}`;for(let k=1;k<pts.length;k++){const a=pts[k-1],c=pts[k],m=(a[0]+c[0])/2;d+=`C${m},${a[1]} ${m},${c[1]} ${c[0]},${c[1]}`}
+    s+=`<clipPath id="k${i}"><rect x="0" y="0" width="${x(t)}" height="${H}"/></clipPath><path d="${d}Z" fill="var(--sea)"/><path d="${d}Z" fill="var(--deep)" clip-path="url(#k${i})"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M${L} ${y}H${w-R}" stroke="var(--ink)" stroke-width="1"/><text x="${L-10}" y="${y-4}" text-anchor="end" font-size="15" font-weight="600">${name}</text><text x="${w}" y="${y-4}" text-anchor="end" font-size="20" font-weight="700">${share(b,t).replace("<","&lt;")}</text>`});
+  for(let m=0;m<=400;m+=100)s+=`<text x="${x(m)}" y="${H-14}" text-anchor="middle" font-size="14">${m}${m===400?' min':''}</text>`;
+  s+=`<path d="M${x(t)} 0V${row*4+4}" stroke="var(--mark)" stroke-width="3"/>`;
+  $('er').setAttribute('height',H);$('er').innerHTML=s;$('minsv').textContent=t;
+  $('ersay').textContent=`Within ${t} minutes, ${share(ER.Critical,t)} of critical patients have been seen, against ${share(ER.Low,t)} of low urgency patients.`;
+}
+$('mins').oninput=er;
+
+/* ---------- Circular economy: levels and reachability from the paper ---------- */
+const NAMES={1:'Remanufacturing',2:'BIM life cycle assessment',3:'Internet of Things',4:'Recognizing new technology',5:'Collaborative supply chain',6:'Eco-industrial development',7:'Government support',8:'Material curation',9:'Strategic deconstruction',10:'Information brokerage',11:'Top management commitment',12:'Circular economy knowledge'};
+const LEVELS=[[1],[6,8,9],[2,5],[3,10],[4],[7,11,12]];
+const ALL=[1,2,3,4,5,6,7,8,9,10,11,12];
+const REACH={1:[],2:[1,6,8,9],3:[1,2,5,6,8,9],4:[1,2,3,5,6,8,9],5:[1,6,8],6:[1,8,9],7:ALL,8:[1,6,9],9:[1,6,8],10:[1,2,5,6,8,9],11:ALL,12:ALL};
+let pick=7;
+$('map').innerHTML='<svg aria-hidden="true"></svg>'+LEVELS.map(l=>`<div>${l.map(n=>`<button data-n="${n}">${NAMES[n]}</button>`).join('')}</div>`).join('');
+function map(){
+  const hit=REACH[pick].filter(n=>n!==pick),o=$('map').getBoundingClientRect(),at={};
+  $('map').querySelectorAll('button').forEach(b=>{const n=+b.dataset.n,r=b.getBoundingClientRect();at[n]=[r.left-o.left+r.width/2,r.top-o.top+r.height/2];b.classList.toggle('hit',hit.includes(n));b.setAttribute('aria-pressed',n===pick)});
+  const [a,b]=at[pick];
+  $('map').firstChild.innerHTML=hit.map(n=>{const [x,y]=at[n],m=(b+y)/2;return `<path d="M${a} ${b}C${a} ${m} ${x} ${m} ${x} ${y}" fill="none" stroke="var(--mark)" stroke-width="2"/>`}).join('');
+  $('mapsay').textContent=hit.length?`${NAMES[pick]} drives ${hit.length===11?'all 11':hit.length} other enablers, directly or through others. Tap any box to compare.`:`${NAMES[pick]} drives nothing else. It depends on all 11 others.`;
+}
+$('map').onclick=e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.n;map()}};
+
+/* ---------- A two-product linear program, solved by checking the corners ---------- */
+function lp(){
+  const M=+$('mh').value,N=+$('lh').value,P=+$('pb').value,w=$('lp').clientWidth,H=Math.min(380,w*.72),top=64;
+  const X=v=>44+v/top*(w-60),Y=v=>H-34-v/top*(H-44);
+  const cs=[[0,0],[Math.min(M/2,N),0],[0,Math.min(M,N/2)]],cx=(2*M-N)/3,cy=(2*N-M)/3;
+  if(cx>0&&cy>0)cs.splice(2,0,[cx,cy]);
+  const val=([a,b])=>40*a+P*b,z=Math.max(...cs.map(val)),win=cs.filter(c=>z-val(c)<1e-6),[a,b]=win[0];
+  const n=v=>v.toFixed(1).replace('.0',''),clip=`<clipPath id="lpc"><rect x="44" y="0" width="${w-44}" height="${H-34}"/></clipPath>`;
+  const line=(p,q,r)=>`M${X(r/p)} ${Y(0)}L${X(0)} ${Y(r/q)}`;
+  let s=clip+`<g clip-path="url(#lpc)"><polygon points="${cs.map(c=>X(c[0])+','+Y(c[1])).join(' ')}" fill="var(--sea)"/><path d="${line(2,1,M)}${line(1,2,N)}" stroke="var(--ink)" stroke-width="2" fill="none"/>`;
+  for(const k of[.4,.7])s+=`<path d="${line(40,P,z*k)}" stroke="var(--mark)" stroke-width="1.5" stroke-dasharray="3 6" fill="none"/>`;
+  s+=`<path d="${line(40,P,z)}" stroke="var(--mark)" stroke-width="3" fill="none"/></g><path d="M44 6V${H-34}H${w-8}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+  for(let v=20;v<=60;v+=20)s+=`<text x="${X(v)}" y="${H-14}" font-size="14" text-anchor="middle">${v}</text><text x="34" y="${Y(v)+5}" font-size="14" text-anchor="end">${v}</text>`;
+  s+=`<text x="${w-8}" y="${H+4}" font-size="15" font-weight="600" text-anchor="end">Tonnes of A</text><text x="0" y="-10" font-size="15" font-weight="600">Tonnes of B</text>`;
+  if(win.length>1)s+=`<path d="M${win.map(c=>X(c[0])+' '+Y(c[1])).join('L')}" stroke="var(--mark)" stroke-width="8" stroke-linecap="round"/>`;
+  s+=win.map(c=>`<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="10" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>`).join('');
+  $('lp').setAttribute('height',H);$('lp').innerHTML=s;
+  $('mhv').textContent=M;$('lhv').textContent=N;$('pbv').textContent='$'+P;
+  const cash='$'+Math.round(z).toLocaleString('en-US');
+  $('lpsay').textContent=win.length>1?`Every plan along the thick edge ties for best, earning ${cash}.`:`Best plan: ${n(a)} tonnes of A and ${n(b)} tonnes of B, earning ${cash}.`;
+}
+['mh','lh','pb'].forEach(i=>$(i).oninput=lp);
+
+/* ---------- Draw, and redraw when the size or theme changes ---------- */
+const seas=()=>{chart();shade($('sea2'),DUSK)};
+$('theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+night.addEventListener('change',seas);
+new MutationObserver(seas).observe(root,{attributes:true,attributeFilter:['data-theme']});
+let wait;
+const sizes=new ResizeObserver(()=>{er();map();lp();clearTimeout(wait);wait=setTimeout(seas,120)});
+sizes.observe(hero);
+er();map();lp();seas();
+document.fonts?.ready.then(()=>{seas();map()});
+setTimeout(()=>S===WIDE?drop(.43,.72,false):drop(.36,.775,false),700);
 }
 </script>
 </body>
